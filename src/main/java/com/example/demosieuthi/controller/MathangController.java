@@ -1,5 +1,6 @@
 package com.example.demosieuthi.controller;
 
+import com.example.demosieuthi.dto.request.MathangRequest;
 import com.example.demosieuthi.entity.Mathang;
 import com.example.demosieuthi.service.MathangService;
 
@@ -23,19 +24,19 @@ public class MathangController {
         return mathangService.getAll();
     }
     @PostMapping
-    public Mathang save(@Valid @RequestBody Mathang mathang){
-        return  mathangService.save(mathang);
+    public Mathang save(@Valid @RequestBody MathangRequest request){
+        return  mathangService.save(request);
     }
     @GetMapping("/{masmh}")
-    public  Mathang getById(@PathVariable  String masmh){
+    public  Mathang getById(@PathVariable  Integer masmh){
         return mathangService.getById(masmh);
     }
     @PutMapping("/{masmh}")
-    public Mathang update(@PathVariable String masmh,@Valid @RequestBody Mathang mathang){
-        return mathangService.update(masmh,mathang);
+    public Mathang update(@PathVariable Integer masmh,@Valid @RequestBody MathangRequest request){
+        return mathangService.update(masmh, request);
     }
     @DeleteMapping("/{masmh}")
-    public String delete(@PathVariable  String masmh){
+    public String delete(@PathVariable  Integer masmh){
         return mathangService.delete(masmh);
     }
 }

@@ -1,4 +1,5 @@
 package com.example.demosieuthi.service;
+import com.example.demosieuthi.dto.request.NguoicungcapRequest;
 import com.example.demosieuthi.entity.Nguoicungcap;
 import com.example.demosieuthi.repository.NguoicungcapRepository;
 import org.springframework.stereotype.Service;
@@ -13,23 +14,39 @@ public class NguoicungcapService {
     public List<Nguoicungcap> getAll(){
         return nguoicungcapRepository.findAll();
     }
-    public Nguoicungcap save(Nguoicungcap nguoicungcap){
-        return nguoicungcapRepository.save(nguoicungcap);
+    public Nguoicungcap save(
+            NguoicungcapRequest request
+    ){
+
+        Nguoicungcap nguoicungcap =
+                new Nguoicungcap();
+
+        nguoicungcap.setTenncc(
+                request.getTenncc()
+        );
+
+        nguoicungcap.setDiachi(
+                request.getDiachi()
+        );
+
+        return nguoicungcapRepository.save(
+                nguoicungcap
+        );
     }
-    public Nguoicungcap getById(String mancc){
+    public Nguoicungcap getById(Integer mancc){
         return nguoicungcapRepository.findById(mancc).orElse(null);
     }
-    public Nguoicungcap update(String mancc, Nguoicungcap newNguoicungcap){
+    public Nguoicungcap update(Integer mancc, NguoicungcapRequest request){
         Nguoicungcap oldNguoicungcap = nguoicungcapRepository.findById(mancc).orElse(null);
         if(oldNguoicungcap == null){
             return null;
         }
-        oldNguoicungcap.setTenncc(newNguoicungcap.getTenncc());
-        oldNguoicungcap.setDiachi(newNguoicungcap.getDiachi());
+        oldNguoicungcap.setTenncc(request.getTenncc());
+        oldNguoicungcap.setDiachi(request.getDiachi());
 
         return nguoicungcapRepository.save(oldNguoicungcap);
     }
-    public String delete(String mancc){
+    public String delete(Integer mancc){
         Nguoicungcap nguoicungcap = nguoicungcapRepository.findById(mancc).orElse(null);
         if(nguoicungcap==null){
             return ("Khong tim thay!");

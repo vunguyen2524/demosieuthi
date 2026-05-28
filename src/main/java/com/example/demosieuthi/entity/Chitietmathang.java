@@ -2,23 +2,26 @@ package com.example.demosieuthi.entity;
 import jakarta.persistence.*;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
+import jakarta.validation.constraints.Positive;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+import java.math.BigDecimal;
+
 @Entity
 @Table(name="chitietmathang")
+@Getter
+@Setter
+
 public class Chitietmathang {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-
+    @Positive
     @Column(name = "gia")
-    private double gia;
+    private BigDecimal gia;
 
-    public Long getId() {
-        return id;
-    }
-
-    public void setId(Long id) {
-        this.id = id;
-    }
 
     @ManyToOne
     @JoinColumn(name = "masmh")
@@ -29,33 +32,5 @@ public class Chitietmathang {
     private Nguoicungcap nguoicungcap;
 
 
-    public Chitietmathang() {
-    }
 
-
-    public double getGia() {
-        return gia;
-    }
-
-    public void setGia(double gia) {
-        this.gia = gia;
-    }
-
-
-
-    public Mathang getMathang() {
-        return mathang;
-    }
-
-    public void setMathang(Mathang mathang) {
-        this.mathang = mathang;
-    }
-
-    public Nguoicungcap getNguoicungcap() {
-        return nguoicungcap;
-    }
-
-    public void setNguoicungcap(Nguoicungcap nguoicungcap) {
-        this.nguoicungcap = nguoicungcap;
-    }
 }

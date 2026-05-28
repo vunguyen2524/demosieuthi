@@ -1,5 +1,6 @@
 package com.example.demosieuthi.controller;
 
+import com.example.demosieuthi.dto.request.DonhangRequest;
 import jakarta.validation.Valid;
 import com.example.demosieuthi.entity.Donhang;
 import com.example.demosieuthi.service.DonhangService;
@@ -22,19 +23,19 @@ public class DonhangController {
         return donhangService.getAll();
     }
     @PostMapping
-    public Donhang save(@Valid @RequestBody Donhang donhang){
-        return donhangService.save(donhang);
+    public Donhang save(@Valid @RequestBody DonhangRequest request){
+        return donhangService.save(request);
     }
     @GetMapping("/{sohieudh}")
-    public Donhang getById(@PathVariable String sohieudh){
+    public Donhang getById(@PathVariable Integer sohieudh){
         return  donhangService.getById(sohieudh);
     }
     @PutMapping("/{sohieudh}")
-    public Donhang update(@PathVariable  String sohieudh, @Valid @RequestBody Donhang donhang){
-        return donhangService.update(sohieudh,donhang);
+    public Donhang update(@PathVariable  Integer sohieudh, @Valid @RequestBody DonhangRequest request){
+        return donhangService.update(sohieudh, request);
     }
     @DeleteMapping("/{sohieudh}")
-    public String delete(@PathVariable String sohieudh){
+    public String delete(@PathVariable Integer sohieudh){
         return donhangService.delete(sohieudh);
     }
 }

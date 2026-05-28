@@ -1,45 +1,27 @@
 package com.example.demosieuthi.entity;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import lombok.Getter;
+
+import lombok.Setter;
 
 @Entity
 @Table(name = "khachhang")
+@Getter
+@Setter
+
 public class Khachhang {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "makh")
-    private String makh;
+    private Integer makh;
 
     @Column(name = "tenkh")
     private String tenkh;
 
+    @NotBlank
     @Column(name = "diachi")
     private String diachi;
-
-    public Khachhang() {
-    }
-
-    public String getMakh() {
-        return makh;
-    }
-
-    public void setMakh(String makh) {
-        this.makh = makh;
-    }
-
-    public String getTenkh() {
-        return tenkh;
-    }
-
-    public void setTenkh(String tenkh) {
-        this.tenkh = tenkh;
-    }
-
-    public String getDiachi() {
-        return diachi;
-    }
-
-    public void setDiachi(String diachi) {
-        this.diachi = diachi;
-    }
 }

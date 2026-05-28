@@ -1,4 +1,5 @@
 package com.example.demosieuthi.controller;
+import com.example.demosieuthi.dto.request.NguoicungcapRequest;
 import com.example.demosieuthi.entity.Nguoicungcap;
 import com.example.demosieuthi.entity.Nhanvien;
 import com.example.demosieuthi.service.NguoicungcapService;
@@ -23,22 +24,22 @@ public class NguoicungcapController {
     }
 
     @PostMapping
-    public Nguoicungcap save(@Valid @RequestBody Nguoicungcap nguoicungcap){
-        return nguoicungcapService.save(nguoicungcap);
+    public Nguoicungcap save(@Valid @RequestBody NguoicungcapRequest request){
+        return nguoicungcapService.save(request);
     }
 
     @GetMapping("/{mancc}")
-    public Nguoicungcap getById(@PathVariable  String mancc){
+    public Nguoicungcap getById(@PathVariable  Integer mancc){
         return nguoicungcapService.getById(mancc);
     }
 
     @PutMapping("/{mancc}")
-    public Nguoicungcap update(@PathVariable String mancc,@Valid @RequestBody Nguoicungcap nguoicungcap){
-        return nguoicungcapService.update(mancc, nguoicungcap);
+    public Nguoicungcap update(@PathVariable Integer mancc,@Valid @RequestBody NguoicungcapRequest request){
+        return nguoicungcapService.update(mancc, request);
     }
 
     @DeleteMapping("/{mancc}")
-    public String delete(@PathVariable  String mancc){
+    public String delete(@PathVariable  Integer mancc){
         return nguoicungcapService.delete(mancc);
     }
 }

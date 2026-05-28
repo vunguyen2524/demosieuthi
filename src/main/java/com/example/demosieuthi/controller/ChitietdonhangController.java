@@ -1,6 +1,9 @@
 package com.example.demosieuthi.controller;
 
+import com.example.demosieuthi.dto.request.ChitietdonhangRequest;
+
 import com.example.demosieuthi.entity.Chitietdonhang;
+
 import com.example.demosieuthi.service.ChitietdonhangService;
 
 import jakarta.validation.Valid;
@@ -14,16 +17,21 @@ import java.util.List;
 
 public class ChitietdonhangController {
 
-    private final ChitietdonhangService chitietdonhangService;
+    private final
+    ChitietdonhangService
+            chitietdonhangService;
 
     public ChitietdonhangController(
-            ChitietdonhangService chitietdonhangService
-    ) {
-        this.chitietdonhangService = chitietdonhangService;
+            ChitietdonhangService
+                    chitietdonhangService
+    ){
+
+        this.chitietdonhangService =
+                chitietdonhangService;
     }
 
     @GetMapping
-    public List<Chitietdonhang> getAll() {
+    public List<Chitietdonhang> getAll(){
 
         return chitietdonhangService.getAll();
     }
@@ -33,12 +41,12 @@ public class ChitietdonhangController {
 
             @Valid
             @RequestBody
-            Chitietdonhang chitietdonhang
+            ChitietdonhangRequest request
 
-    ) {
+    ){
 
         return chitietdonhangService.save(
-                chitietdonhang
+                request
         );
     }
 
@@ -47,9 +55,11 @@ public class ChitietdonhangController {
 
             @PathVariable Long id
 
-    ) {
+    ){
 
-        return chitietdonhangService.getById(id);
+        return chitietdonhangService.getById(
+                id
+        );
     }
 
     @PutMapping("/{id}")
@@ -59,13 +69,13 @@ public class ChitietdonhangController {
 
             @Valid
             @RequestBody
-            Chitietdonhang chitietdonhang
+            ChitietdonhangRequest request
 
-    ) {
+    ){
 
         return chitietdonhangService.update(
                 id,
-                chitietdonhang
+                request
         );
     }
 
@@ -74,8 +84,10 @@ public class ChitietdonhangController {
 
             @PathVariable Long id
 
-    ) {
+    ){
 
-        return chitietdonhangService.delete(id);
+        return chitietdonhangService.delete(
+                id
+        );
     }
 }

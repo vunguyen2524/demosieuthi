@@ -1,64 +1,36 @@
 package com.example.demosieuthi.entity;
-
 import jakarta.persistence.*;
-
 import jakarta.validation.constraints.*;
+import lombok.Getter;
+import lombok.Setter;
+import java.math.BigDecimal;
 
 @Entity
 @Table(name = "nhanvien")
+@Getter
+@Setter
 
 public class Nhanvien {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "manv")
+    private Integer manv;
 
-    private String manv;
-
+    @NotBlank
+    @Pattern(    regexp = "^[a-zA-ZÀ-ỹ\\s]+$")
     @Column(name = "tennv")
 
     private String tennv;
 
     @Column(name = "luong")
     @Positive
-    private Integer luong;
+    private BigDecimal luong;
 
     @ManyToOne
     @JoinColumn(name = "mabp")
     @NotNull
     private Bophan bophan;
 
-    public Nhanvien() {
-    }
 
-    public String getManv() {
-        return manv;
-    }
-
-    public void setManv(String manv) {
-        this.manv = manv;
-    }
-
-    public String getTennv() {
-        return tennv;
-    }
-
-    public void setTennv(String tennv) {
-        this.tennv = tennv;
-    }
-
-    public Integer getLuong() {
-        return luong;
-    }
-
-    public void setLuong(Integer luong) {
-        this.luong = luong;
-    }
-
-    public Bophan getBophan() {
-        return bophan;
-    }
-
-    public void setBophan(Bophan bophan) {
-        this.bophan = bophan;
-    }
 }

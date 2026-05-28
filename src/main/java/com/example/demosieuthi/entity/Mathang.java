@@ -2,15 +2,22 @@ package com.example.demosieuthi.entity;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import lombok.Getter;
+
+import lombok.Setter;
 
 @Entity
 @Table(name = "mathang")
+@Getter
+@Setter
+
 public class Mathang {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "masmh")
-    @NotBlank
-    private String masmh;
+    private Integer masmh;
 
     @Column(name = "tenmh")
     @NotBlank
@@ -18,33 +25,7 @@ public class Mathang {
 
     @ManyToOne
     @JoinColumn(name = "mabp")
-    @NotBlank
+    @NotNull
     private Bophan bophan;
 
-    public Mathang() {
-    }
-
-    public String getMasmh() {
-        return masmh;
-    }
-
-    public void setMasmh(String masmh) {
-        this.masmh = masmh;
-    }
-
-    public String getTenmh() {
-        return tenmh;
-    }
-
-    public void setTenmh(String tenmh) {
-        this.tenmh = tenmh;
-    }
-
-    public Bophan getBophan() {
-        return bophan;
-    }
-
-    public void setBophan(Bophan bophan) {
-        this.bophan = bophan;
-    }
 }
