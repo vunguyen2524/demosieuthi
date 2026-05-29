@@ -9,7 +9,7 @@ import lombok.NoArgsConstructor;
 public class MathangRequest {
 
     @NotBlank
-    @Pattern(    regexp = "^[a-zA-ZÀ-ỹ\\s]+$")
+    @Pattern(    regexp = "^[a-zA-ZÀ-ỹ0-9\\s.-]+$")
     private String tenmh;
 
 

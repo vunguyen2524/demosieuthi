@@ -1,34 +1,30 @@
 package com.example.demosieuthi.service;
 
 import com.example.demosieuthi.dto.request.BophanRequest;
-
+import com.example.demosieuthi.dto.response.BophanResponse;
 import com.example.demosieuthi.entity.Bophan;
 
 import com.example.demosieuthi.repository.BophanRepository;
-
+import com.example.demosieuthi.exception.AppException;
+import com.example.demosieuthi.exception.ErrorCode;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
 @Service
+@RequiredArgsConstructor
 public class BophanService {
 
     private final BophanRepository bophanRepository;
 
-    public BophanService(
-            BophanRepository bophanRepository
-    ){
 
-        this.bophanRepository =
-                bophanRepository;
+    public List<BophanResponse> getAll(){
+
+        return bophanRepository.findAll().stream().map(this::convertToResponse).toList();
     }
 
-    public List<Bophan> getAll(){
-
-        return bophanRepository.findAll();
-    }
-
-    public Bophan save(
+    public BophanResponse save(
             BophanRequest request
     ){
 
@@ -38,22 +34,24 @@ public class BophanService {
         bophan.setTenbp(
                 request.getTenbp()
         );
+        Bophan saved = bophanRepository.save(bophan);
+        return convertToResponse(saved);
 
-        return bophanRepository.save(
-                bophan
-        );
     }
 
-    public Bophan getById(
+    public BophanResponse getById(
             Integer mabp
     ){
+        Bophan bophan = bophanRepository.findById(mabp).orElseThrow(
+                ()-> new AppException(
+                        ErrorCode.DEPARTMENT_NOT_FOUND
+                )
+        );
 
-        return bophanRepository
-                .findById(mabp)
-                .orElse(null);
+        return convertToResponse(bophan);
     }
 
-    public Bophan update(
+    public BophanResponse update(
             Integer mabp,
             BophanRequest request
     ){
@@ -61,38 +59,41 @@ public class BophanService {
         Bophan oldBophan =
                 bophanRepository
                         .findById(mabp)
-                        .orElse(null);
+                        .orElseThrow(
+                                ()-> new AppException(
+                                        ErrorCode.DEPARTMENT_NOT_FOUND
+                                )
+                        );
 
-        if(oldBophan == null){
-            return null;
-        }
+
 
         oldBophan.setTenbp(
                 request.getTenbp()
         );
 
-        return bophanRepository.save(
-                oldBophan
-        );
+        Bophan updated = bophanRepository.save(oldBophan);
+        return convertToResponse(updated);
+
     }
 
-    public String delete(
+    public void delete(
             Integer mabp
     ){
 
         Bophan bophan =
                 bophanRepository
                         .findById(mabp)
-                        .orElse(null);
-
-        if(bophan == null){
-            return "Khong tim thay!";
-        }
-
-        bophanRepository.delete(
-                bophan
-        );
-
-        return "Xoa thanh cong!";
+                        .orElseThrow(
+                                ()-> new AppException(
+                                        ErrorCode.DEPARTMENT_NOT_FOUND
+                                )
+                        );
+        bophanRepository.delete(bophan);
+    }
+    private BophanResponse convertToResponse (Bophan bophan){
+        BophanResponse response = new BophanResponse();
+        response.setTenbp(bophan.getTenbp());
+        response.setMabp(bophan.getMabp());
+        return response;
     }
 }

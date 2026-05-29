@@ -2,6 +2,7 @@ package com.example.demosieuthi.controller;
 
 import com.example.demosieuthi.dto.request.ChitietdonhangRequest;
 
+import com.example.demosieuthi.dto.response.ChitietdonhangResponse;
 import com.example.demosieuthi.entity.Chitietdonhang;
 
 import com.example.demosieuthi.service.ChitietdonhangService;
@@ -31,13 +32,13 @@ public class ChitietdonhangController {
     }
 
     @GetMapping
-    public List<Chitietdonhang> getAll(){
+    public List<ChitietdonhangResponse> getAll(){
 
         return chitietdonhangService.getAll();
     }
 
     @PostMapping
-    public Chitietdonhang save(
+    public ChitietdonhangResponse save(
 
             @Valid
             @RequestBody
@@ -51,7 +52,7 @@ public class ChitietdonhangController {
     }
 
     @GetMapping("/{id}")
-    public Chitietdonhang getById(
+    public ChitietdonhangResponse getById(
 
             @PathVariable Long id
 
@@ -63,7 +64,7 @@ public class ChitietdonhangController {
     }
 
     @PutMapping("/{id}")
-    public Chitietdonhang update(
+    public ChitietdonhangResponse update(
 
             @PathVariable Long id,
 
@@ -80,13 +81,13 @@ public class ChitietdonhangController {
     }
 
     @DeleteMapping("/{id}")
-    public String delete(
+    public void delete(
 
             @PathVariable Long id
 
     ){
 
-        return chitietdonhangService.delete(
+         chitietdonhangService.delete(
                 id
         );
     }

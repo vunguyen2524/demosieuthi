@@ -1,6 +1,7 @@
 package com.example.demosieuthi.controller;
 
 import com.example.demosieuthi.dto.request.KhachhangRequest;
+import com.example.demosieuthi.dto.response.KhachhangResponse;
 import com.example.demosieuthi.entity.Khachhang;
 import com.example.demosieuthi.service.KhachhangService;
 import jakarta.validation.Valid;
@@ -18,23 +19,23 @@ public class KhachhangController {
         this.khachhangService = khachhangService;
     }
     @GetMapping
-    public List<Khachhang> getAll(){
+    public List<KhachhangResponse> getAll(){
         return khachhangService.getAll();
     }
     @PostMapping
-    public Khachhang save(@Valid @RequestBody KhachhangRequest request){
+    public KhachhangResponse save(@Valid @RequestBody KhachhangRequest request){
         return khachhangService.save(request);
     }
     @GetMapping("/{makh}")
-    public Khachhang getById(@PathVariable  Integer makh){
+    public KhachhangResponse getById(@PathVariable  Integer makh){
         return khachhangService.getById(makh);
     }
     @PutMapping("/{makh}")
-    public Khachhang update(@PathVariable  Integer makh,@Valid @RequestBody KhachhangRequest request){
+    public KhachhangResponse update(@PathVariable  Integer makh,@Valid @RequestBody KhachhangRequest request){
         return khachhangService.update(makh, request);
     }
     @DeleteMapping("/{makh}")
-    public String delete( @PathVariable Integer makh){
-        return  khachhangService.delete(makh);
+    public void delete( @PathVariable Integer makh){
+          khachhangService.delete(makh);
     }
 }

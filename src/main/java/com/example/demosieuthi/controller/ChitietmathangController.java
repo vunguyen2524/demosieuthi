@@ -1,6 +1,7 @@
 package com.example.demosieuthi.controller;
 
 import com.example.demosieuthi.dto.request.ChitietmathangRequest;
+import com.example.demosieuthi.dto.response.ChitietmathangResponse;
 import com.example.demosieuthi.entity.Chitietmathang;
 import com.example.demosieuthi.service.ChitietmathangService;
 
@@ -22,23 +23,23 @@ public class ChitietmathangController {
         this.chitietmathangService = chitietmathangService;
     }
     @GetMapping
-    public List<Chitietmathang> getAll(){
+    public List<ChitietmathangResponse> getAll(){
         return chitietmathangService.getAll();
     }
     @PostMapping
-    public Chitietmathang save(@Valid @RequestBody ChitietmathangRequest request){
+    public ChitietmathangResponse save(@Valid @RequestBody ChitietmathangRequest request){
         return chitietmathangService.save(request);
     }
     @GetMapping("/{id}")
-    public  Chitietmathang getById(@PathVariable  Long id){
+    public  ChitietmathangResponse getById(@PathVariable  Long id){
         return chitietmathangService.getById(id);
     }
     @PutMapping("/{id}")
-    public  Chitietmathang update(@PathVariable  Long id,@Valid @RequestBody ChitietmathangRequest request){
+    public  ChitietmathangResponse update(@PathVariable  Long id,@Valid @RequestBody ChitietmathangRequest request){
         return chitietmathangService.update(id,request);
     }
     @DeleteMapping("/{id}")
-    public  String delete(@PathVariable  Long id){
-        return chitietmathangService.delete(id);
+    public  void delete(@PathVariable  Long id){
+         chitietmathangService.delete(id);
     }
 }

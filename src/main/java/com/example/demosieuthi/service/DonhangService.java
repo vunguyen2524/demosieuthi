@@ -1,139 +1,82 @@
 package com.example.demosieuthi.service;
-
 import com.example.demosieuthi.dto.request.DonhangRequest;
+import com.example.demosieuthi.dto.response.DonhangResponse;
 import com.example.demosieuthi.entity.Donhang;
 import com.example.demosieuthi.entity.Khachhang;
 import com.example.demosieuthi.repository.DonhangRepository;
 import com.example.demosieuthi.repository.KhachhangRepository;
-
+import com.example.demosieuthi.exception.AppException;
+import com.example.demosieuthi.exception.ErrorCode;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
 @Service
+@RequiredArgsConstructor
 public class DonhangService {
+    private final DonhangRepository donhangRepository;
+    private final KhachhangRepository khachhangRepository;
 
-    private final
-    KhachhangRepository
-            khachhangRepository;
-
-    private final
-    DonhangRepository
-            donhangRepository;
-
-    public DonhangService(
-            KhachhangRepository
-                    khachhangRepository,
-            DonhangRepository
-                    donhangRepository
-    ){
-        this.khachhangRepository =
-                khachhangRepository;
-
-        this.donhangRepository =
-                donhangRepository;
+    public List<DonhangResponse> getAll(){
+        return donhangRepository.findAll().stream().map(this::convertToResponse).toList();
     }
+    public DonhangResponse save(DonhangRequest request){
+        Donhang donhang = new Donhang();
+        Khachhang khachhang = khachhangRepository.findById(request.getMakh()).orElseThrow(
+                ()-> new AppException(
+                        ErrorCode.CUSTOMER_NOT_FOUND
+                )
+        );
 
-    public List<Donhang> getAll(){
-
-        return donhangRepository.findAll();
+        donhang.setKhachhang(khachhang);
+        donhang.setNgaydh(request.getNgaydh());
+        Donhang saved = donhangRepository.save(donhang);
+        return convertToResponse(saved);
     }
-
-    public Donhang save(
-            DonhangRequest request
-    ){
-
-        Khachhang khachhang =
-                khachhangRepository
-                        .findById(
-                                request.getMakh()
-                        )
-                        .orElse(null);
-
-        if(khachhang == null){
-            return null;
-        }
-
-        Donhang donhang =
-                new Donhang();
-
-        donhang.setNgaydh(
-                request.getNgaydh()
+    public DonhangResponse getById(Integer sohieudh){
+        Donhang donhang = donhangRepository.findById(sohieudh).orElseThrow(
+                ()-> new AppException(
+                        ErrorCode.ORDER_NOT_FOUND
+                )
         );
 
-        donhang.setKhachhang(
-                khachhang
-        );
-
-        return donhangRepository.save(
-                donhang
-        );
+        return convertToResponse(donhang);
     }
+    public DonhangResponse update(Integer sohieudh, DonhangRequest request){
+        Donhang oldDonhang = donhangRepository.findById(sohieudh).orElseThrow(
+                ()-> new AppException(
+                        ErrorCode.ORDER_NOT_FOUND
+                )
+        );
 
-    public Donhang getById(
-            Integer sohieudh
-    ){
+        Khachhang khachhang = khachhangRepository.findById(request.getMakh()).orElseThrow(
+                ()-> new AppException(
+                        ErrorCode.CUSTOMER_NOT_FOUND
+                )
+        );
 
-        return donhangRepository
-                .findById(sohieudh)
-                .orElse(null);
+        oldDonhang.setKhachhang(khachhang);
+        oldDonhang.setNgaydh(request.getNgaydh());
+
+        Donhang updated = donhangRepository.save(oldDonhang);
+        return convertToResponse(updated);
     }
+    public void delete(Integer sohieudh){
+        Donhang donhang = donhangRepository.findById(sohieudh).orElseThrow(
+                ()-> new AppException(
+                        ErrorCode.ORDER_NOT_FOUND
+                )
+                );
+        donhangRepository.delete(donhang);
 
-    public Donhang update(
-            Integer sohieudh,
-            DonhangRequest request
-    ){
-
-        Donhang oldDonhang =
-                donhangRepository
-                        .findById(sohieudh)
-                        .orElse(null);
-
-        if(oldDonhang == null){
-            return null;
-        }
-
-        Khachhang khachhang =
-                khachhangRepository
-                        .findById(
-                                request.getMakh()
-                        )
-                        .orElse(null);
-
-        if(khachhang == null){
-            return null;
-        }
-
-        oldDonhang.setNgaydh(
-                request.getNgaydh()
-        );
-
-        oldDonhang.setKhachhang(
-                khachhang
-        );
-
-        return donhangRepository.save(
-                oldDonhang
-        );
     }
-
-    public String delete(
-            Integer sohieudh
-    ){
-
-        Donhang donhang =
-                donhangRepository
-                        .findById(sohieudh)
-                        .orElse(null);
-
-        if(donhang == null){
-            return "Khong tim thay don dat hang";
-        }
-
-        donhangRepository.delete(
-                donhang
-        );
-
-        return "Xoa thanh cong!";
+    private DonhangResponse convertToResponse(Donhang donhang){
+        DonhangResponse response = new DonhangResponse();
+        response.setMakh(donhang.getKhachhang().getMakh());
+        response.setTenkh(donhang.getKhachhang().getTenkh());
+        response.setNgaydh(donhang.getNgaydh());
+        response.setSohieudh(donhang.getSohieudh());
+        return response;
     }
 }

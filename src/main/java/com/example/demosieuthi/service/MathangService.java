@@ -1,133 +1,92 @@
 package com.example.demosieuthi.service;
-
+import com.example.demosieuthi.dto.response.MathangResponse;
 import com.example.demosieuthi.dto.request.MathangRequest;
 import com.example.demosieuthi.entity.Bophan;
 import com.example.demosieuthi.entity.Mathang;
 import com.example.demosieuthi.repository.BophanRepository;
 import com.example.demosieuthi.repository.MathangRepository;
-
+import com.example.demosieuthi.exception.AppException;
+import com.example.demosieuthi.exception.ErrorCode;
+import lombok.NoArgsConstructor;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-
 import java.util.List;
 
 @Service
-public class MathangService {
-
+@RequiredArgsConstructor
+public class MathangService{
     private final MathangRepository mathangRepository;
-
     private final BophanRepository bophanRepository;
 
-    public MathangService(
-            MathangRepository mathangRepository,
-            BophanRepository bophanRepository
-    ){
-        this.mathangRepository =
-                mathangRepository;
+    public List<MathangResponse> getAll(){
+        return mathangRepository.findAll().stream().map(this::convertToResponse).toList();
 
-        this.bophanRepository =
-                bophanRepository;
-    }
+}
+public MathangResponse save(MathangRequest request){
+        Bophan bophan = bophanRepository.findById(request.getMabp()).orElseThrow(
+                ()-> new AppException(
+                        ErrorCode.DEPARTMENT_NOT_FOUND
+                )
+        );
+        Mathang mathang = new Mathang();
+        mathang.setTenmh(request.getTenmh());
+        mathang.setBophan(bophan);
+        Mathang saved = mathangRepository.save(mathang);
+        return convertToResponse(saved);
 
-    public List<Mathang> getAll(){
+}
+public MathangResponse getById( Integer masmh){
+        Mathang mathang = mathangRepository.findById(masmh).orElseThrow(
+                ()-> new AppException(
+                        ErrorCode.PRODUCT_NOT_FOUND
+                )
+        );
+        return convertToResponse(mathang);
+}
+public MathangResponse update(
+        Integer masmh, MathangRequest request
+){
+        Mathang oldMathang = mathangRepository.findById(masmh).orElseThrow(
+                () -> new AppException(
+                        ErrorCode.PRODUCT_NOT_FOUND
+                )
+        );
 
-        return mathangRepository.findAll();
-    }
+        Bophan bophan = bophanRepository.findById(request.getMabp()).orElseThrow(
+                () -> new AppException(
+                        ErrorCode.DEPARTMENT_NOT_FOUND
+                )
+        );
 
-    public Mathang save(
-            MathangRequest request
-    ){
-
-        Bophan bophan =
-                bophanRepository
-                        .findById(
-                                request.getMabp()
-                        )
-                        .orElse(null);
-
-        if(bophan == null){
-            return null;
-        }
+        oldMathang.setTenmh(request.getTenmh());
+        oldMathang.setBophan(bophan);
+        Mathang updated = mathangRepository.save(oldMathang);
+        return convertToResponse(updated);
+}
+    public void delete(
+            Integer masmh
+    ) {
 
         Mathang mathang =
-                new Mathang();
-
-        mathang.setTenmh(
-                request.getTenmh()
-        );
-
-        mathang.setBophan(
-                bophan
-        );
-
-        return mathangRepository.save(
-                mathang
-        );
-    }
-
-    public Mathang getById(
-            Integer masmh
-    ){
-
-        return mathangRepository
-                .findById(masmh)
-                .orElse(null);
-    }
-
-    public Mathang update(
-            Integer masmh,
-            MathangRequest request
-    ){
-
-        Mathang oldMathang =
-                mathangRepository
-                        .findById(masmh)
-                        .orElse(null);
-
-        if(oldMathang == null){
-            return null;
-        }
-
-        Bophan bophan =
-                bophanRepository
-                        .findById(
-                                request.getMabp()
+                mathangRepository.findById(masmh).orElseThrow(
+                        ()-> new AppException(
+                                ErrorCode.PRODUCT_NOT_FOUND
                         )
-                        .orElse(null);
-
-        if(bophan == null){
-            return null;
-        }
-
-        oldMathang.setTenmh(
-                request.getTenmh()
-        );
-
-        oldMathang.setBophan(
-                bophan
-        );
-
-        return mathangRepository.save(
-                oldMathang
-        );
-    }
-
-    public String delete(
-            Integer masmh
-    ){
-
-        Mathang mathang =
-                mathangRepository
-                        .findById(masmh)
-                        .orElse(null);
-
-        if(mathang == null){
-            return "Khong tim thay mat hang!";
-        }
+                );
 
         mathangRepository.delete(
                 mathang
         );
+    }
 
-        return "Xoa thanh cong!";
+    private MathangResponse convertToResponse(
+            Mathang mathang
+    ){
+        MathangResponse response = new MathangResponse();
+        response.setMasmh(mathang.getMasmh());
+        response.setTenmh(mathang.getTenmh());
+        response.setMabp(mathang.getBophan().getMabp());
+        response.setTenbp(mathang.getBophan().getTenbp());
+        return response;
     }
 }

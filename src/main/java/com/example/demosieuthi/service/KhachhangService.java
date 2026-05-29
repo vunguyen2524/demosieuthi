@@ -3,104 +3,72 @@ package com.example.demosieuthi.service;
 import com.example.demosieuthi.dto.request.KhachhangRequest;
 import com.example.demosieuthi.entity.Khachhang;
 import com.example.demosieuthi.repository.KhachhangRepository;
-
+import com.example.demosieuthi.dto.response.KhachhangResponse;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-
+import com.example.demosieuthi.exception.AppException;
+import com.example.demosieuthi.exception.ErrorCode;
 import java.util.List;
 
 @Service
+@RequiredArgsConstructor
 public class KhachhangService {
+    private final KhachhangRepository khachhangRepository;
 
-    private final
-    KhachhangRepository
-            khachhangRepository;
 
-    public KhachhangService(
-            KhachhangRepository
-                    khachhangRepository
-    ){
-        this.khachhangRepository =
-                khachhangRepository;
+    public List<KhachhangResponse> getAll(){
+        return khachhangRepository.findAll().stream().map(this::convertToResponse).toList();
     }
 
-    public List<Khachhang> getAll(){
-
-        return khachhangRepository.findAll();
+    public KhachhangResponse save(KhachhangRequest request){
+        Khachhang khachhang = new Khachhang();
+        khachhang.setTenkh(request.getTenkh());
+        khachhang.setDiachi(request.getDiachi());
+        Khachhang saved = khachhangRepository.save(khachhang);
+        return convertToResponse(saved);
     }
 
-    public Khachhang save(
-            KhachhangRequest request
-    ){
-
-        Khachhang khachhang =
-                new Khachhang();
-
-        khachhang.setTenkh(
-                request.getTenkh()
+    public KhachhangResponse getById(Integer makh){
+        Khachhang khachhang = khachhangRepository.findById(makh).orElseThrow(
+                ()-> new AppException(
+                        ErrorCode.CUSTOMER_NOT_FOUND
+                )
         );
 
-        khachhang.setDiachi(
-                request.getDiachi()
-        );
-
-        return khachhangRepository.save(
-                khachhang
-        );
+        return convertToResponse(khachhang);
     }
 
-    public Khachhang update(
-            Integer makh,
-            KhachhangRequest request
-    ){
-
-        Khachhang oldKhachhang =
-                khachhangRepository
-                        .findById(makh)
-                        .orElse(null);
-
-        if(oldKhachhang == null){
-            return null;
-        }
-
-        oldKhachhang.setTenkh(
-                request.getTenkh()
+    public KhachhangResponse update(Integer makh, KhachhangRequest request){
+        Khachhang oldKhachhang = khachhangRepository.findById(makh).orElseThrow(
+                ()-> new AppException(
+                        ErrorCode.CUSTOMER_NOT_FOUND
+                )
         );
 
-        oldKhachhang.setDiachi(
-                request.getDiachi()
-        );
+        oldKhachhang.setTenkh(request.getTenkh());
+        oldKhachhang.setDiachi(request.getDiachi());
+        Khachhang updated = khachhangRepository.save(oldKhachhang);
+        return convertToResponse(updated);
 
-        return khachhangRepository.save(
-                oldKhachhang
-        );
+
     }
 
-    public Khachhang getById(
-            Integer makh
-    ){
-
-        return khachhangRepository
-                .findById(makh)
-                .orElse(null);
+    public void delete(Integer makh){
+        Khachhang khachhang = khachhangRepository.findById(makh).orElseThrow(
+                () -> new AppException(
+                        ErrorCode.CUSTOMER_NOT_FOUND
+                ) );
+        khachhangRepository.delete(khachhang);
     }
 
-    public String delete(
-            Integer makh
-    ){
 
-        Khachhang khachhang =
-                khachhangRepository
-                        .findById(makh)
-                        .orElse(null);
 
-        if(khachhang == null){
-            return "Khong xoa duoc";
-        }
-
-        khachhangRepository.delete(
-                khachhang
-        );
-
-        return "Xoa thanh cong";
+    private KhachhangResponse convertToResponse(Khachhang khachhang){
+        KhachhangResponse response = new KhachhangResponse();
+        response.setTenkh(khachhang.getTenkh());
+        response.setDiachi(khachhang.getDiachi());
+        response.setMakh(khachhang.getMakh());
+        return response;
     }
+
 }

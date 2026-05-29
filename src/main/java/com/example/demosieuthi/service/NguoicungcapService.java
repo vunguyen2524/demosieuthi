@@ -1,20 +1,28 @@
 package com.example.demosieuthi.service;
 import com.example.demosieuthi.dto.request.NguoicungcapRequest;
+import com.example.demosieuthi.dto.response.NguoicungcapResponse;
 import com.example.demosieuthi.entity.Nguoicungcap;
 import com.example.demosieuthi.repository.NguoicungcapRepository;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import com.example.demosieuthi.exception.AppException;
+import com.example.demosieuthi.exception.ErrorCode;
 import java.util.List;
+
 @Service
+@RequiredArgsConstructor
 public class NguoicungcapService {
 
    private final NguoicungcapRepository nguoicungcapRepository;
-    public NguoicungcapService(NguoicungcapRepository nguoicungcapRepository){
-        this.nguoicungcapRepository = nguoicungcapRepository;
+
+    public List<NguoicungcapResponse> getAll(){
+        return nguoicungcapRepository.findAll()
+                .stream()
+                .map(
+                        this::convertToResponse
+                ).toList();
     }
-    public List<Nguoicungcap> getAll(){
-        return nguoicungcapRepository.findAll();
-    }
-    public Nguoicungcap save(
+    public NguoicungcapResponse save(
             NguoicungcapRequest request
     ){
 
@@ -29,29 +37,62 @@ public class NguoicungcapService {
                 request.getDiachi()
         );
 
-        return nguoicungcapRepository.save(
-                nguoicungcap
+        Nguoicungcap saved =
+                nguoicungcapRepository.save(
+                        nguoicungcap
+                );
+
+        return convertToResponse(
+                saved
         );
     }
-    public Nguoicungcap getById(Integer mancc){
-        return nguoicungcapRepository.findById(mancc).orElse(null);
+    public NguoicungcapResponse getById(Integer mancc){
+        Nguoicungcap ncc= nguoicungcapRepository.findById(mancc).orElseThrow(
+                ()-> new AppException(
+                        ErrorCode.SUPPLIER_NOT_FOUND
+                )
+        );
+
+        return  convertToResponse(ncc);
     }
-    public Nguoicungcap update(Integer mancc, NguoicungcapRequest request){
-        Nguoicungcap oldNguoicungcap = nguoicungcapRepository.findById(mancc).orElse(null);
-        if(oldNguoicungcap == null){
-            return null;
-        }
+    public NguoicungcapResponse update(Integer mancc, NguoicungcapRequest request){
+        Nguoicungcap oldNguoicungcap = nguoicungcapRepository.findById(mancc).orElseThrow(
+                ()-> new AppException(
+                        ErrorCode.SUPPLIER_NOT_FOUND
+                )
+        );
+
         oldNguoicungcap.setTenncc(request.getTenncc());
         oldNguoicungcap.setDiachi(request.getDiachi());
 
-        return nguoicungcapRepository.save(oldNguoicungcap);
+        Nguoicungcap updated =
+                nguoicungcapRepository.save(
+                        oldNguoicungcap
+                );
+
+        return convertToResponse(
+                updated
+        );
     }
-    public String delete(Integer mancc){
-        Nguoicungcap nguoicungcap = nguoicungcapRepository.findById(mancc).orElse(null);
-        if(nguoicungcap==null){
-            return ("Khong tim thay!");
-        }
+    public void delete(Integer mancc){
+
+        Nguoicungcap nguoicungcap =
+                nguoicungcapRepository.findById(mancc)
+                        .orElseThrow(
+                                () -> new AppException(
+                                        ErrorCode.SUPPLIER_NOT_FOUND
+                                )
+                        );
+
         nguoicungcapRepository.delete(nguoicungcap);
-        return ("Xoa Thanh Cong!");
+    }
+    private NguoicungcapResponse convertToResponse(
+            Nguoicungcap nguoicungcap
+    ){
+        NguoicungcapResponse response = new NguoicungcapResponse();
+        response.setMancc(nguoicungcap.getMancc());
+        response.setTenncc(nguoicungcap.getTenncc());
+        response.setDiachi(nguoicungcap.getDiachi());
+        return response;
     }
 }

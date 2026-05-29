@@ -1,6 +1,7 @@
 package com.example.demosieuthi.service;
 
 import com.example.demosieuthi.dto.request.ChitietmathangRequest;
+import com.example.demosieuthi.dto.response.ChitietmathangResponse;
 import com.example.demosieuthi.entity.Chitietmathang;
 import com.example.demosieuthi.entity.Mathang;
 import com.example.demosieuthi.entity.Nguoicungcap;
@@ -8,177 +9,97 @@ import com.example.demosieuthi.entity.Nguoicungcap;
 import com.example.demosieuthi.repository.ChitietmathangRepository;
 import com.example.demosieuthi.repository.MathangRepository;
 import com.example.demosieuthi.repository.NguoicungcapRepository;
-
+import com.example.demosieuthi.exception.AppException;
+import com.example.demosieuthi.exception.ErrorCode;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
 @Service
+@RequiredArgsConstructor
 public class ChitietmathangService {
+    private final ChitietmathangRepository chitietmathangRepository;
+    private final MathangRepository mathangRepository;
+    private final NguoicungcapRepository nguoicungcapRepository;
 
-    private final
-    ChitietmathangRepository
-            chitietmathangRepository;
+    public List<ChitietmathangResponse> getAll(){
+        return chitietmathangRepository.findAll().stream().map(this::convertToResponse).toList();
 
-    private final
-    MathangRepository
-            mathangRepository;
-
-    private final
-    NguoicungcapRepository
-            nguoicungcapRepository;
-
-    public ChitietmathangService(
-            ChitietmathangRepository
-                    chitietmathangRepository,
-
-            MathangRepository
-                    mathangRepository,
-
-            NguoicungcapRepository
-                    nguoicungcapRepository
-    ){
-
-        this.chitietmathangRepository =
-                chitietmathangRepository;
-
-        this.mathangRepository =
-                mathangRepository;
-
-        this.nguoicungcapRepository =
-                nguoicungcapRepository;
     }
 
-    public List<Chitietmathang> getAll(){
+    public ChitietmathangResponse save(ChitietmathangRequest request){
+        Chitietmathang chitietmathang = new Chitietmathang();
+        Mathang mathang = mathangRepository.findById(request.getMamh()).orElseThrow(
+                ()-> new AppException(
+                        ErrorCode.PRODUCT_NOT_FOUND
+                )
+        );
 
-        return chitietmathangRepository.findAll();
+        Nguoicungcap nguoicungcap = nguoicungcapRepository.findById(request.getMancc()).orElseThrow(
+                ()-> new AppException(
+                        ErrorCode.SUPPLIER_NOT_FOUND
+                )
+        );
+
+        chitietmathang.setMathang(mathang);
+        chitietmathang.setNguoicungcap(nguoicungcap);
+        chitietmathang.setGia(request.getGia());
+        Chitietmathang saved = chitietmathangRepository.save(chitietmathang);
+        return convertToResponse(saved);
     }
+        public ChitietmathangResponse getById(Long id){
+            Chitietmathang chitietmathang = chitietmathangRepository.findById(id).orElseThrow(
+                    ()-> new AppException(
+                            ErrorCode.PRODUCT_DETAIL_NOT_FOUND
+                    )
+            );
 
-    public Chitietmathang save(
-            ChitietmathangRequest request
-    ){
+            return convertToResponse(chitietmathang);
+        }
+        public ChitietmathangResponse update(Long id, ChitietmathangRequest request){
+            Chitietmathang oldChitietmathang = chitietmathangRepository.findById(id).orElseThrow(
+                    ()-> new AppException(
+                            ErrorCode.PRODUCT_DETAIL_NOT_FOUND
+                    )
+            );
 
-        Nguoicungcap nguoicungcap =
-                nguoicungcapRepository
-                        .findById(
-                                request.getMancc()
-                        )
-                        .orElse(null);
+            Mathang mathang = mathangRepository.findById(request.getMamh()).orElseThrow(
+                    ()-> new AppException(
+                            ErrorCode.PRODUCT_NOT_FOUND
+                    )
+            );
 
-        if(nguoicungcap == null){
-            return null;
+            Nguoicungcap nguoicungcap = nguoicungcapRepository.findById(request.getMancc()).orElseThrow(
+                    ()-> new AppException(
+                            ErrorCode.SUPPLIER_NOT_FOUND
+                    )
+            );
+
+            oldChitietmathang.setMathang(mathang);
+            oldChitietmathang.setNguoicungcap(nguoicungcap);
+            oldChitietmathang.setGia(request.getGia());
+            Chitietmathang updated = chitietmathangRepository.save(oldChitietmathang);
+            return convertToResponse(updated);
+        }
+        public void delete(Long id){
+            Chitietmathang chitietmathang = chitietmathangRepository.findById(id).orElseThrow(
+                    ()-> new AppException(
+                            ErrorCode.PRODUCT_DETAIL_NOT_FOUND
+                    )
+                    );
+            chitietmathangRepository.delete(chitietmathang);
         }
 
-        Mathang mathang =
-                mathangRepository
-                        .findById(
-                                request.getMamh()
-                        )
-                        .orElse(null);
+    private  ChitietmathangResponse convertToResponse(Chitietmathang chitietmathang){
+        ChitietmathangResponse response = new ChitietmathangResponse();
+        response.setId(chitietmathang.getId());
+        response.setGia(chitietmathang.getGia());
+        response.setTenncc(chitietmathang.getNguoicungcap().getTenncc());
+        response.setMancc(chitietmathang.getNguoicungcap().getMancc());
+        response.setTenmh(chitietmathang.getMathang().getTenmh());
+        response.setMasmh(chitietmathang.getMathang().getMasmh());
+        return response;
 
-        if(mathang == null){
-            return null;
-        }
-
-        Chitietmathang chitietmathang =
-                new Chitietmathang();
-
-        chitietmathang.setGia(
-                request.getGia()
-        );
-
-        chitietmathang.setMathang(
-                mathang
-        );
-
-        chitietmathang.setNguoicungcap(
-                nguoicungcap
-        );
-
-        return chitietmathangRepository.save(
-                chitietmathang
-        );
-    }
-
-    public Chitietmathang getById(
-            Long id
-    ){
-
-        return chitietmathangRepository
-                .findById(id)
-                .orElse(null);
-    }
-
-    public Chitietmathang update(
-            Long id,
-            ChitietmathangRequest request
-    ){
-
-        Chitietmathang oldChitietmathang =
-                chitietmathangRepository
-                        .findById(id)
-                        .orElse(null);
-
-        if(oldChitietmathang == null){
-            return null;
-        }
-
-        Nguoicungcap nguoicungcap =
-                nguoicungcapRepository
-                        .findById(
-                                request.getMancc()
-                        )
-                        .orElse(null);
-
-        if(nguoicungcap == null){
-            return null;
-        }
-
-        Mathang mathang =
-                mathangRepository
-                        .findById(
-                                request.getMamh()
-                        )
-                        .orElse(null);
-
-        if(mathang == null){
-            return null;
-        }
-
-        oldChitietmathang.setGia(
-                request.getGia()
-        );
-
-        oldChitietmathang.setMathang(
-                mathang
-        );
-
-        oldChitietmathang.setNguoicungcap(
-                nguoicungcap
-        );
-
-        return chitietmathangRepository.save(
-                oldChitietmathang
-        );
-    }
-
-    public String delete(
-            Long id
-    ){
-
-        Chitietmathang chitietmathang =
-                chitietmathangRepository
-                        .findById(id)
-                        .orElse(null);
-
-        if(chitietmathang == null){
-            return "Khong tim thay!";
-        }
-
-        chitietmathangRepository.delete(
-                chitietmathang
-        );
-
-        return "Xoa thanh cong!";
     }
 }
