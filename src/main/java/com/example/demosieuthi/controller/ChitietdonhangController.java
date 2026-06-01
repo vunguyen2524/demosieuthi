@@ -3,7 +3,8 @@ package com.example.demosieuthi.controller;
 import com.example.demosieuthi.dto.request.ChitietdonhangRequest;
 
 import com.example.demosieuthi.dto.response.ChitietdonhangResponse;
-import com.example.demosieuthi.entity.Chitietdonhang;
+import com.example.demosieuthi.dto.response.PageResponse;
+
 
 import com.example.demosieuthi.service.ChitietdonhangService;
 
@@ -11,7 +12,6 @@ import jakarta.validation.Valid;
 
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
 
 @RestController
 @RequestMapping("/chitietdonhang")
@@ -32,9 +32,20 @@ public class ChitietdonhangController {
     }
 
     @GetMapping
-    public List<ChitietdonhangResponse> getAll(){
+    public PageResponse<ChitietdonhangResponse> getAll(
 
-        return chitietdonhangService.getAll();
+            @RequestParam(defaultValue = "0")
+            Integer pageNumber,
+
+            @RequestParam(defaultValue = "10")
+            Integer pageSize
+
+    ){
+
+        return chitietdonhangService.getAll(
+                pageNumber,
+                pageSize
+        );
     }
 
     @PostMapping

@@ -2,12 +2,10 @@ package com.example.demosieuthi.controller;
 
 import com.example.demosieuthi.dto.request.KhachhangRequest;
 import com.example.demosieuthi.dto.response.KhachhangResponse;
-import com.example.demosieuthi.entity.Khachhang;
+import com.example.demosieuthi.dto.response.PageResponse;
 import com.example.demosieuthi.service.KhachhangService;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 @RestController
 @RequestMapping("/khachhang")
@@ -18,22 +16,39 @@ public class KhachhangController {
     ){
         this.khachhangService = khachhangService;
     }
+
     @GetMapping
-    public List<KhachhangResponse> getAll(){
-        return khachhangService.getAll();
+    public PageResponse<KhachhangResponse> getAll(
+
+            @RequestParam(defaultValue = "0")
+            Integer pageNumber,
+
+            @RequestParam(defaultValue = "10")
+            Integer pageSize
+
+    ) {
+
+        return khachhangService.getAll(
+                pageNumber,
+                pageSize
+        );
     }
+
     @PostMapping
     public KhachhangResponse save(@Valid @RequestBody KhachhangRequest request){
         return khachhangService.save(request);
     }
+
     @GetMapping("/{makh}")
     public KhachhangResponse getById(@PathVariable  Integer makh){
         return khachhangService.getById(makh);
     }
+
     @PutMapping("/{makh}")
     public KhachhangResponse update(@PathVariable  Integer makh,@Valid @RequestBody KhachhangRequest request){
         return khachhangService.update(makh, request);
     }
+
     @DeleteMapping("/{makh}")
     public void delete( @PathVariable Integer makh){
           khachhangService.delete(makh);

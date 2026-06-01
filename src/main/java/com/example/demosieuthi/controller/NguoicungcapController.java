@@ -2,6 +2,7 @@ package com.example.demosieuthi.controller;
 
 import com.example.demosieuthi.dto.request.NguoicungcapRequest;
 import com.example.demosieuthi.dto.response.NguoicungcapResponse;
+import com.example.demosieuthi.dto.response.PageResponse;
 import com.example.demosieuthi.service.NguoicungcapService;
 
 import jakarta.validation.Valid;
@@ -10,7 +11,6 @@ import lombok.RequiredArgsConstructor;
 
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
 
 @RestController
 @RequestMapping("/nguoicungcap")
@@ -22,9 +22,20 @@ public class NguoicungcapController {
     private final NguoicungcapService nguoicungcapService;
 
     @GetMapping
-    public List<NguoicungcapResponse> getAll() {
+    public PageResponse<NguoicungcapResponse> getAll(
 
-        return nguoicungcapService.getAll();
+            @RequestParam(defaultValue = "0")
+            Integer pageNumber,
+
+            @RequestParam(defaultValue = "10")
+            Integer pageSize
+
+    ) {
+
+        return nguoicungcapService.getAll(
+                pageNumber,
+                pageSize
+        );
     }
 
     @PostMapping

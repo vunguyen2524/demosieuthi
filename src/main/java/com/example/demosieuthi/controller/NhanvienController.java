@@ -3,6 +3,7 @@ package com.example.demosieuthi.controller;
 
 import com.example.demosieuthi.dto.request.NhanvienRequest;
 import com.example.demosieuthi.dto.response.NhanvienResponse;
+import com.example.demosieuthi.dto.response.PageResponse;
 import com.example.demosieuthi.service.NhanvienService;
 
 import jakarta.validation.Valid;
@@ -11,7 +12,6 @@ import lombok.RequiredArgsConstructor;
 
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
 
 @RestController
 @RequestMapping("/nhanvien")
@@ -23,9 +23,20 @@ public class NhanvienController {
     private final NhanvienService nhanvienService;
 
     @GetMapping
-    public List<NhanvienResponse> getAll(){
+    public PageResponse<NhanvienResponse> getAll(
 
-        return nhanvienService.getAll();
+            @RequestParam(defaultValue = "0")
+            Integer pageNumber,
+
+            @RequestParam(defaultValue = "10")
+            Integer pageSize
+
+    ) {
+
+        return nhanvienService.getAll(
+                pageNumber,
+                pageSize
+        );
     }
 
     @PostMapping
