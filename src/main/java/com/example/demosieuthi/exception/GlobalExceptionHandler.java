@@ -1,21 +1,34 @@
 package com.example.demosieuthi.exception;
 
+import com.example.demosieuthi.dto.response.ErrorResponse;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
-
-import java.util.Map;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
     @ExceptionHandler(AppException.class)
-    public Map<String, String> handleAppException(
+    public ResponseEntity<ErrorResponse>
+    handleAppException(
             AppException exception
-    ){
+    ) {
 
-        return Map.of(
-                "error",
-                exception.getErrorCode().name()
-        );
+        ErrorCode errorCode =
+                exception.getErrorCode();
+
+        return ResponseEntity
+                .status(
+                        errorCode.getHttpStatus()
+                )
+                .body(
+
+                        ErrorResponse.builder()
+                                .message(
+                                        errorCode.getMessage()
+                                )
+                                .build()
+
+                );
     }
 }

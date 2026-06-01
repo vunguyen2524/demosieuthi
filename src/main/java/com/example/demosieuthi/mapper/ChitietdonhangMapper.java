@@ -32,7 +32,6 @@ public interface ChitietdonhangMapper {
             source = "dongia",
             target = "gia"
     )
-
     ChitietdonhangResponse toResponse(
             Chitietdonhang chitietdonhang
     );

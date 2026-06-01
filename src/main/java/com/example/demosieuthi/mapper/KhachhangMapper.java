@@ -6,8 +6,5 @@ import org.mapstruct.Mapper;
 
 @Mapper(componentModel = "spring")
 public interface KhachhangMapper {
-
-    KhachhangResponse toResponse(
-            Khachhang khachhang
-    );
+    KhachhangResponse toResponse(Khachhang khachhang);
 }

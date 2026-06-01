@@ -7,7 +7,7 @@ public class AppException
 
     public AppException(
             ErrorCode errorCode
-    ){
+    ) {
         this.errorCode = errorCode;
     }
 

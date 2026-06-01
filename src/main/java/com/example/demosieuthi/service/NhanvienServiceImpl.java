@@ -1,25 +1,25 @@
 package com.example.demosieuthi.service;
-import com.example.demosieuthi.dto.response.PageResponse;
-import com.example.demosieuthi.exception.AppException;
-import com.example.demosieuthi.exception.ErrorCode;
+
 import com.example.demosieuthi.dto.request.NhanvienRequest;
+import com.example.demosieuthi.dto.response.NhanvienResponse;
+import com.example.demosieuthi.dto.response.PageResponse;
 import com.example.demosieuthi.entity.Bophan;
 import com.example.demosieuthi.entity.Nhanvien;
+import com.example.demosieuthi.exception.AppException;
+import com.example.demosieuthi.exception.ErrorCode;
+import com.example.demosieuthi.mapper.NhanvienMapper;
 import com.example.demosieuthi.repository.BophanRepository;
 import com.example.demosieuthi.repository.NhanvienRepository;
-import com.example.demosieuthi.dto.response.NhanvienResponse;
-import com.example.demosieuthi.mapper.NhanvienMapper;
 import lombok.RequiredArgsConstructor;
-import org.springframework.stereotype.Service;
 import org.springframework.data.domain.Page;
-
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.stereotype.Service;
 
 @Service
 @RequiredArgsConstructor
 public class NhanvienServiceImpl
-        implements NhanvienService  {
+        implements NhanvienService {
     private final NhanvienRepository nhanvienRepository;
     private final BophanRepository bophanRepository;
     private final NhanvienMapper nhanvienMapper;
@@ -29,7 +29,6 @@ public class NhanvienServiceImpl
             Integer pageNumber,
             Integer pageSize
     ) {
-
         Pageable pageable =
                 PageRequest.of(
                         pageNumber,
@@ -51,7 +50,7 @@ public class NhanvienServiceImpl
                 bophanRepository.findById(
                         request.getMabp()
                 ).orElseThrow(
-                        ()-> new AppException(
+                        () -> new AppException(
                                 ErrorCode.DEPARTMENT_NOT_FOUND
                         )
                 );
@@ -83,13 +82,13 @@ public class NhanvienServiceImpl
     }
 
     @Override
-    public NhanvienResponse getById( Integer manv ){
-        Nhanvien nhanvien = nhanvienRepository.findById( manv ).orElseThrow(
+    public NhanvienResponse getById(Integer manv) {
+        Nhanvien nhanvien = nhanvienRepository.findById(manv).orElseThrow(
                 () -> new AppException(
                         ErrorCode.EMPLOYEE_NOT_FOUND
                 )
         );
-        return nhanvienMapper.toResponse( nhanvien );
+        return nhanvienMapper.toResponse(nhanvien);
     }
 
     @Override
@@ -101,7 +100,7 @@ public class NhanvienServiceImpl
                 nhanvienRepository.findById(
                         manv
                 ).orElseThrow(
-                        ()-> new AppException(
+                        () -> new AppException(
                                 ErrorCode.EMPLOYEE_NOT_FOUND
                         )
                 );
@@ -109,7 +108,7 @@ public class NhanvienServiceImpl
                 bophanRepository.findById(
                         request.getMabp()
                 ).orElseThrow(
-                        ()->new AppException(
+                        () -> new AppException(
                                 ErrorCode.DEPARTMENT_NOT_FOUND
                         )
                 );
@@ -132,7 +131,7 @@ public class NhanvienServiceImpl
     }
 
     @Override
-    public void delete(Integer manv){
+    public void delete(Integer manv) {
         Nhanvien nhanvien =
                 nhanvienRepository.findById(manv)
                         .orElseThrow(

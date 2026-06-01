@@ -1,9 +1,8 @@
 package com.example.demosieuthi.service;
+
 import com.example.demosieuthi.dto.request.NguoicungcapRequest;
 import com.example.demosieuthi.dto.response.NguoicungcapResponse;
 import com.example.demosieuthi.dto.response.PageResponse;
-
-import java.util.List;
 
 public interface NguoicungcapService {
 

@@ -1,17 +1,18 @@
 package com.example.demosieuthi.service;
+
 import com.example.demosieuthi.dto.request.NguoicungcapRequest;
 import com.example.demosieuthi.dto.response.NguoicungcapResponse;
 import com.example.demosieuthi.dto.response.PageResponse;
 import com.example.demosieuthi.entity.Nguoicungcap;
-import com.example.demosieuthi.repository.NguoicungcapRepository;
+import com.example.demosieuthi.exception.AppException;
+import com.example.demosieuthi.exception.ErrorCode;
 import com.example.demosieuthi.mapper.NguoicungcapMapper;
+import com.example.demosieuthi.repository.NguoicungcapRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
-import com.example.demosieuthi.exception.AppException;
-import com.example.demosieuthi.exception.ErrorCode;
 
 
 @Service
@@ -43,7 +44,7 @@ public class NguoicungcapServiceImpl implements NguoicungcapService {
     @Override
     public NguoicungcapResponse save(
             NguoicungcapRequest request
-    ){
+    ) {
 
         Nguoicungcap nguoicungcap =
                 new Nguoicungcap();
@@ -67,20 +68,20 @@ public class NguoicungcapServiceImpl implements NguoicungcapService {
     }
 
     @Override
-    public NguoicungcapResponse getById(Integer mancc){
-        Nguoicungcap ncc= nguoicungcapRepository.findById(mancc).orElseThrow(
-                ()-> new AppException(
+    public NguoicungcapResponse getById(Integer mancc) {
+        Nguoicungcap ncc = nguoicungcapRepository.findById(mancc).orElseThrow(
+                () -> new AppException(
                         ErrorCode.SUPPLIER_NOT_FOUND
                 )
         );
 
-        return  nguoicungcapMapper.toResponse(ncc);
+        return nguoicungcapMapper.toResponse(ncc);
     }
 
     @Override
-    public NguoicungcapResponse update(Integer mancc, NguoicungcapRequest request){
+    public NguoicungcapResponse update(Integer mancc, NguoicungcapRequest request) {
         Nguoicungcap oldNguoicungcap = nguoicungcapRepository.findById(mancc).orElseThrow(
-                ()-> new AppException(
+                () -> new AppException(
                         ErrorCode.SUPPLIER_NOT_FOUND
                 )
         );
@@ -99,7 +100,7 @@ public class NguoicungcapServiceImpl implements NguoicungcapService {
     }
 
     @Override
-    public void delete(Integer mancc){
+    public void delete(Integer mancc) {
 
         Nguoicungcap nguoicungcap =
                 nguoicungcapRepository.findById(mancc)

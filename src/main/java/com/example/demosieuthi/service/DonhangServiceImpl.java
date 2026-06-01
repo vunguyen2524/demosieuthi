@@ -1,21 +1,20 @@
 package com.example.demosieuthi.service;
+
 import com.example.demosieuthi.dto.request.DonhangRequest;
 import com.example.demosieuthi.dto.response.DonhangResponse;
 import com.example.demosieuthi.dto.response.PageResponse;
 import com.example.demosieuthi.entity.Donhang;
 import com.example.demosieuthi.entity.Khachhang;
-import com.example.demosieuthi.repository.DonhangRepository;
-import com.example.demosieuthi.repository.KhachhangRepository;
-import com.example.demosieuthi.mapper.DonhangMapper;
 import com.example.demosieuthi.exception.AppException;
 import com.example.demosieuthi.exception.ErrorCode;
+import com.example.demosieuthi.mapper.DonhangMapper;
+import com.example.demosieuthi.repository.DonhangRepository;
+import com.example.demosieuthi.repository.KhachhangRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
-
-import java.util.List;
 
 
 @Service
@@ -45,10 +44,10 @@ public class DonhangServiceImpl implements DonhangService {
     }
 
     @Override
-    public DonhangResponse save(DonhangRequest request){
+    public DonhangResponse save(DonhangRequest request) {
         Donhang donhang = new Donhang();
         Khachhang khachhang = khachhangRepository.findById(request.getMakh()).orElseThrow(
-                ()-> new AppException(
+                () -> new AppException(
                         ErrorCode.CUSTOMER_NOT_FOUND
                 )
         );
@@ -60,9 +59,9 @@ public class DonhangServiceImpl implements DonhangService {
     }
 
     @Override
-    public DonhangResponse getById(Integer sohieudh){
+    public DonhangResponse getById(Integer sohieudh) {
         Donhang donhang = donhangRepository.findById(sohieudh).orElseThrow(
-                ()-> new AppException(
+                () -> new AppException(
                         ErrorCode.ORDER_NOT_FOUND
                 )
         );
@@ -71,15 +70,15 @@ public class DonhangServiceImpl implements DonhangService {
     }
 
     @Override
-    public DonhangResponse update(Integer sohieudh, DonhangRequest request){
+    public DonhangResponse update(Integer sohieudh, DonhangRequest request) {
         Donhang oldDonhang = donhangRepository.findById(sohieudh).orElseThrow(
-                ()-> new AppException(
+                () -> new AppException(
                         ErrorCode.ORDER_NOT_FOUND
                 )
         );
 
         Khachhang khachhang = khachhangRepository.findById(request.getMakh()).orElseThrow(
-                ()-> new AppException(
+                () -> new AppException(
                         ErrorCode.CUSTOMER_NOT_FOUND
                 )
         );
@@ -92,9 +91,9 @@ public class DonhangServiceImpl implements DonhangService {
     }
 
     @Override
-    public void delete(Integer sohieudh){
+    public void delete(Integer sohieudh) {
         Donhang donhang = donhangRepository.findById(sohieudh).orElseThrow(
-                ()-> new AppException(
+                () -> new AppException(
                         ErrorCode.ORDER_NOT_FOUND
                 )
         );

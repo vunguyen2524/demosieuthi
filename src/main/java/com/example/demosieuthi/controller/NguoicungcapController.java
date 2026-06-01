@@ -9,14 +9,14 @@ import jakarta.validation.Valid;
 
 import lombok.RequiredArgsConstructor;
 
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 
 @RestController
-@RequestMapping("/nguoicungcap")
-
 @RequiredArgsConstructor
-
+@RequestMapping("/nguoicungcap")
 public class NguoicungcapController {
 
     private final NguoicungcapService nguoicungcapService;
@@ -39,29 +39,34 @@ public class NguoicungcapController {
     }
 
     @PostMapping
-    public NguoicungcapResponse save(
+    public ResponseEntity<NguoicungcapResponse> save(
             @Valid
             @RequestBody
             NguoicungcapRequest request
     ) {
 
-        return nguoicungcapService.save(
+        NguoicungcapResponse response = nguoicungcapService.save(
                 request
         );
+        return ResponseEntity
+                .status(HttpStatus.CREATED)
+                .body(response);
     }
 
     @GetMapping("/{mancc}")
-    public NguoicungcapResponse getById(
+    public ResponseEntity<NguoicungcapResponse> getById(
             @PathVariable Integer mancc
     ) {
 
-        return nguoicungcapService.getById(
-                mancc
+        return ResponseEntity.ok(
+                nguoicungcapService.getById(
+                        mancc
+                )
         );
     }
 
     @PutMapping("/{mancc}")
-    public NguoicungcapResponse update(
+    public ResponseEntity<NguoicungcapResponse> update(
             @PathVariable Integer mancc,
 
             @Valid
@@ -69,19 +74,19 @@ public class NguoicungcapController {
             NguoicungcapRequest request
     ) {
 
-        return nguoicungcapService.update(
-                mancc,
-                request
+        return ResponseEntity.ok(
+                nguoicungcapService.update(mancc, request)
         );
     }
 
     @DeleteMapping("/{mancc}")
-    public void delete(
+    public ResponseEntity<Void> delete(
             @PathVariable Integer mancc
     ) {
+        nguoicungcapService.delete(mancc);
+        return ResponseEntity
+                .noContent()
+                .build();
 
-        nguoicungcapService.delete(
-                mancc
-        );
     }
 }

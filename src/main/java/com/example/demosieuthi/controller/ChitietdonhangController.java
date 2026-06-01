@@ -10,10 +10,14 @@ import com.example.demosieuthi.service.ChitietdonhangService;
 
 import jakarta.validation.Valid;
 
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 
 @RestController
+@RequiredArgsConstructor
 @RequestMapping("/chitietdonhang")
 
 public class ChitietdonhangController {
@@ -22,17 +26,10 @@ public class ChitietdonhangController {
     ChitietdonhangService
             chitietdonhangService;
 
-    public ChitietdonhangController(
-            ChitietdonhangService
-                    chitietdonhangService
-    ){
-
-        this.chitietdonhangService =
-                chitietdonhangService;
-    }
 
     @GetMapping
-    public PageResponse<ChitietdonhangResponse> getAll(
+    public ResponseEntity<
+            PageResponse<ChitietdonhangResponse>> getAll(
 
             @RequestParam(defaultValue = "0")
             Integer pageNumber,
@@ -40,42 +37,49 @@ public class ChitietdonhangController {
             @RequestParam(defaultValue = "10")
             Integer pageSize
 
-    ){
+    ) {
 
-        return chitietdonhangService.getAll(
-                pageNumber,
-                pageSize
-        );
+        return
+                ResponseEntity.ok(
+                        chitietdonhangService.getAll(
+                                pageNumber,
+                                pageSize
+                        )
+                );
     }
 
     @PostMapping
-    public ChitietdonhangResponse save(
+    public ResponseEntity<ChitietdonhangResponse> save(
 
             @Valid
             @RequestBody
             ChitietdonhangRequest request
 
-    ){
+    ) {
+        ChitietdonhangResponse response = chitietdonhangService.save(request);
+        return ResponseEntity
+                .status(HttpStatus.CREATED)
+                .body(response);
 
-        return chitietdonhangService.save(
-                request
-        );
     }
 
     @GetMapping("/{id}")
-    public ChitietdonhangResponse getById(
+    public ResponseEntity<ChitietdonhangResponse> getById(
 
             @PathVariable Long id
 
-    ){
+    ) {
 
-        return chitietdonhangService.getById(
-                id
-        );
+        return
+                ResponseEntity.ok(
+                        chitietdonhangService.getById(
+                                id
+                        )
+                );
     }
 
     @PutMapping("/{id}")
-    public ChitietdonhangResponse update(
+    public ResponseEntity<ChitietdonhangResponse> update(
 
             @PathVariable Long id,
 
@@ -83,23 +87,27 @@ public class ChitietdonhangController {
             @RequestBody
             ChitietdonhangRequest request
 
-    ){
+    ) {
 
-        return chitietdonhangService.update(
-                id,
-                request
-        );
+        return
+                ResponseEntity.ok(
+                        chitietdonhangService.update(
+                                id,
+                                request
+                        )
+                );
     }
 
     @DeleteMapping("/{id}")
-    public void delete(
+    public ResponseEntity<Void> delete(
 
             @PathVariable Long id
 
-    ){
+    ) {
 
-         chitietdonhangService.delete(
-                id
-        );
+        chitietdonhangService.delete(id);
+        return ResponseEntity
+                .noContent()
+                .build();
     }
 }

@@ -2,10 +2,7 @@ package com.example.demosieuthi.entity;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Pattern;
 import lombok.Getter;
-import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Entity
@@ -29,8 +26,6 @@ public class Nguoicungcap {
     @NotBlank
     @Column(name = "diachi")
     private String diachi;
-
-
 
 
 }

@@ -2,11 +2,8 @@ package com.example.demosieuthi.entity;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 import lombok.Getter;
-
 import lombok.Setter;
 
 @Getter
@@ -22,9 +19,8 @@ public class Bophan {
 
     @Column(name = "tenbp")
     @NotBlank(message = "Tên bộ phận không được để trống")
-    @Size(max=100)
+    @Size(max = 100)
     private String tenbp;
-
 
 
 }

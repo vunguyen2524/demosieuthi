@@ -3,25 +3,26 @@ package com.example.demosieuthi.controller;
 import com.example.demosieuthi.dto.request.DonhangRequest;
 import com.example.demosieuthi.dto.response.DonhangResponse;
 import com.example.demosieuthi.dto.response.PageResponse;
-import jakarta.validation.Valid;
 import com.example.demosieuthi.service.DonhangService;
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 
 @RestController
+@RequiredArgsConstructor
 @RequestMapping("/donhang")
 
 public class DonhangController {
     private final DonhangService donhangService;
 
-    public DonhangController(
-            DonhangService donhangService
-    ){
-        this.donhangService = donhangService;
-    }
 
     @GetMapping
-    public PageResponse<DonhangResponse> getAll(
+    public ResponseEntity<
+            PageResponse<DonhangResponse>
+            > getAll(
 
             @RequestParam(defaultValue = "0")
             Integer pageNumber,
@@ -29,31 +30,53 @@ public class DonhangController {
             @RequestParam(defaultValue = "10")
             Integer pageSize
 
-    ){
+    ) {
 
-        return donhangService.getAll(
-                pageNumber,
-                pageSize
+        return ResponseEntity.ok(
+                donhangService.getAll(
+                        pageNumber,
+                        pageSize
+                )
         );
     }
 
     @PostMapping
-    public DonhangResponse save(@Valid @RequestBody DonhangRequest request){
-        return donhangService.save(request);
+    public ResponseEntity<DonhangResponse> save(@Valid @RequestBody DonhangRequest request) {
+
+        DonhangResponse response = donhangService.save(request);
+        return ResponseEntity
+                .status(HttpStatus.CREATED)
+                .body(response);
     }
 
     @GetMapping("/{sohieudh}")
-    public DonhangResponse getById(@PathVariable Integer sohieudh){
-        return  donhangService.getById(sohieudh);
+    public ResponseEntity<
+            DonhangResponse
+            > getById(@PathVariable Integer sohieudh) {
+
+        return
+                ResponseEntity.ok(
+                        donhangService.getById(sohieudh
+                        )
+                );
     }
 
     @PutMapping("/{sohieudh}")
-    public DonhangResponse update(@PathVariable  Integer sohieudh, @Valid @RequestBody DonhangRequest request){
-        return donhangService.update(sohieudh, request);
+    public ResponseEntity<DonhangResponse>
+    update(
+            @PathVariable Integer sohieudh,
+            @Valid @RequestBody DonhangRequest request
+    ) {
+        return ResponseEntity.ok(
+                donhangService.update(sohieudh, request)
+        );
     }
 
     @DeleteMapping("/{sohieudh}")
-    public void delete(@PathVariable Integer sohieudh){
-         donhangService.delete(sohieudh);
+    public ResponseEntity<Void> delete(@PathVariable Integer sohieudh) {
+        donhangService.delete(sohieudh);
+        return ResponseEntity
+                .noContent()
+                .build();
     }
 }

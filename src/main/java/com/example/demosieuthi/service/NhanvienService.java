@@ -1,8 +1,8 @@
 package com.example.demosieuthi.service;
+
 import com.example.demosieuthi.dto.request.NhanvienRequest;
 import com.example.demosieuthi.dto.response.NhanvienResponse;
 import com.example.demosieuthi.dto.response.PageResponse;
-import org.springframework.data.domain.Page;
 
 
 public interface NhanvienService {

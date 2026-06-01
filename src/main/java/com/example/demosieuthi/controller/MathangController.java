@@ -5,21 +5,19 @@ import com.example.demosieuthi.dto.response.MathangResponse;
 import com.example.demosieuthi.dto.response.PageResponse;
 
 import com.example.demosieuthi.service.MathangService;
-
 import jakarta.validation.Valid;
 
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 
 @RestController
+@RequiredArgsConstructor
 @RequestMapping("/mathang")
 public class MathangController {
     private final MathangService mathangService;
-    public MathangController(
-            MathangService mathangService
-    ){
-        this.mathangService = mathangService;
-    }
 
     @GetMapping
     public PageResponse<MathangResponse> getAll(
@@ -37,23 +35,30 @@ public class MathangController {
                 pageSize
         );
     }
+
     @PostMapping
-    public MathangResponse save(@Valid @RequestBody MathangRequest request){
-        return  mathangService.save(request);
+    public ResponseEntity<MathangResponse> save(@Valid @RequestBody MathangRequest request) {
+        MathangResponse response = mathangService.save(request);
+        return ResponseEntity
+                .status(HttpStatus.CREATED)
+                .body(response);
     }
 
     @GetMapping("/{masmh}")
-    public  MathangResponse getById(@PathVariable  Integer masmh){
+    public MathangResponse getById(@PathVariable Integer masmh) {
         return mathangService.getById(masmh);
     }
 
     @PutMapping("/{masmh}")
-    public MathangResponse update(@PathVariable Integer masmh,@Valid @RequestBody MathangRequest request){
+    public MathangResponse update(@PathVariable Integer masmh, @Valid @RequestBody MathangRequest request) {
         return mathangService.update(masmh, request);
     }
 
     @DeleteMapping("/{masmh}")
-    public void delete(@PathVariable  Integer masmh){
-         mathangService.delete(masmh);
+    public ResponseEntity<Void> delete(@PathVariable Integer masmh) {
+        mathangService.delete(masmh);
+        return ResponseEntity
+                .noContent()
+                .build();
     }
 }

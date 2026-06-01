@@ -28,11 +28,9 @@ public class Chitietdonhang {
     private Donhang donhang;
 
 
-
     @ManyToOne
     @JoinColumn(name = "masmh")
     private Mathang mathang;
-
 
 
 }

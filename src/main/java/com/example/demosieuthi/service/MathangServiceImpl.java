@@ -1,24 +1,24 @@
 package com.example.demosieuthi.service;
+
+import com.example.demosieuthi.dto.request.MathangRequest;
 import com.example.demosieuthi.dto.response.MathangResponse;
 import com.example.demosieuthi.dto.response.PageResponse;
-import com.example.demosieuthi.dto.request.MathangRequest;
 import com.example.demosieuthi.entity.Bophan;
 import com.example.demosieuthi.entity.Mathang;
-import com.example.demosieuthi.repository.BophanRepository;
-import com.example.demosieuthi.repository.MathangRepository;
 import com.example.demosieuthi.exception.AppException;
 import com.example.demosieuthi.exception.ErrorCode;
 import com.example.demosieuthi.mapper.MathangMapper;
+import com.example.demosieuthi.repository.BophanRepository;
+import com.example.demosieuthi.repository.MathangRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
-import java.util.List;
 
 @Service
 @RequiredArgsConstructor
-public class MathangServiceImpl implements MathangService{
+public class MathangServiceImpl implements MathangService {
     private final MathangRepository mathangRepository;
     private final BophanRepository bophanRepository;
     private final MathangMapper mathangMapper;
@@ -43,9 +43,9 @@ public class MathangServiceImpl implements MathangService{
     }
 
     @Override
-    public MathangResponse save(MathangRequest request){
+    public MathangResponse save(MathangRequest request) {
         Bophan bophan = bophanRepository.findById(request.getMabp()).orElseThrow(
-                ()-> new AppException(
+                () -> new AppException(
                         ErrorCode.DEPARTMENT_NOT_FOUND
                 )
         );
@@ -58,9 +58,9 @@ public class MathangServiceImpl implements MathangService{
     }
 
     @Override
-    public MathangResponse getById( Integer masmh){
+    public MathangResponse getById(Integer masmh) {
         Mathang mathang = mathangRepository.findById(masmh).orElseThrow(
-                ()-> new AppException(
+                () -> new AppException(
                         ErrorCode.PRODUCT_NOT_FOUND
                 )
         );
@@ -70,7 +70,7 @@ public class MathangServiceImpl implements MathangService{
     @Override
     public MathangResponse update(
             Integer masmh, MathangRequest request
-    ){
+    ) {
         Mathang oldMathang = mathangRepository.findById(masmh).orElseThrow(
                 () -> new AppException(
                         ErrorCode.PRODUCT_NOT_FOUND
@@ -96,7 +96,7 @@ public class MathangServiceImpl implements MathangService{
 
         Mathang mathang =
                 mathangRepository.findById(masmh).orElseThrow(
-                        ()-> new AppException(
+                        () -> new AppException(
                                 ErrorCode.PRODUCT_NOT_FOUND
                         )
                 );

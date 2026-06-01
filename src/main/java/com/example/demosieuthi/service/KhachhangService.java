@@ -6,26 +6,18 @@ import com.example.demosieuthi.dto.response.PageResponse;
 
 
 public interface KhachhangService {
-
     PageResponse<KhachhangResponse> getAll(
             Integer pageNumber,
             Integer pageSize
     );
 
-    KhachhangResponse save(
-            KhachhangRequest request
-    );
+    KhachhangResponse save(KhachhangRequest request);
 
-    KhachhangResponse getById(
-            Integer makh
-    );
+    KhachhangResponse getById(Integer makh);
 
     KhachhangResponse update(
             Integer makh,
-            KhachhangRequest request
-    );
+            KhachhangRequest request);
 
-    void delete(
-            Integer makh
-    );
+    public void delete(Integer makh);
 }

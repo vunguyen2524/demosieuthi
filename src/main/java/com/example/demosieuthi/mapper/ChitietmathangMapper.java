@@ -27,7 +27,6 @@ public interface ChitietmathangMapper {
             source = "nguoicungcap.tenncc",
             target = "tenncc"
     )
-
     ChitietmathangResponse toResponse(
             Chitietmathang chitietmathang
     );

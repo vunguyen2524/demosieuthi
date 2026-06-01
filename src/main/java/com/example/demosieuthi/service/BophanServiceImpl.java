@@ -4,12 +4,10 @@ import com.example.demosieuthi.dto.request.BophanRequest;
 import com.example.demosieuthi.dto.response.BophanResponse;
 import com.example.demosieuthi.dto.response.PageResponse;
 import com.example.demosieuthi.entity.Bophan;
-
-import com.example.demosieuthi.repository.BophanRepository;
-import com.example.demosieuthi.mapper.BophanMapper;
 import com.example.demosieuthi.exception.AppException;
 import com.example.demosieuthi.exception.ErrorCode;
-
+import com.example.demosieuthi.mapper.BophanMapper;
+import com.example.demosieuthi.repository.BophanRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -47,7 +45,7 @@ public class BophanServiceImpl implements BophanService {
     @Override
     public BophanResponse save(
             BophanRequest request
-    ){
+    ) {
 
         Bophan bophan =
                 new Bophan();
@@ -63,9 +61,9 @@ public class BophanServiceImpl implements BophanService {
     @Override
     public BophanResponse getById(
             Integer mabp
-    ){
+    ) {
         Bophan bophan = bophanRepository.findById(mabp).orElseThrow(
-                ()-> new AppException(
+                () -> new AppException(
                         ErrorCode.DEPARTMENT_NOT_FOUND
                 )
         );
@@ -77,17 +75,16 @@ public class BophanServiceImpl implements BophanService {
     public BophanResponse update(
             Integer mabp,
             BophanRequest request
-    ){
+    ) {
 
         Bophan oldBophan =
                 bophanRepository
                         .findById(mabp)
                         .orElseThrow(
-                                ()-> new AppException(
+                                () -> new AppException(
                                         ErrorCode.DEPARTMENT_NOT_FOUND
                                 )
                         );
-
 
 
         oldBophan.setTenbp(
@@ -102,13 +99,13 @@ public class BophanServiceImpl implements BophanService {
     @Override
     public void delete(
             Integer mabp
-    ){
+    ) {
 
         Bophan bophan =
                 bophanRepository
                         .findById(mabp)
                         .orElseThrow(
-                                ()-> new AppException(
+                                () -> new AppException(
                                         ErrorCode.DEPARTMENT_NOT_FOUND
                                 )
                         );
